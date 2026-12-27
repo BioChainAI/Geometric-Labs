@@ -1,6 +1,6 @@
 """OTP presentation frames on 64-bit SHD-CCP tiles (track E3).
 
-Profile ``cr-0001.otp-frame.v0`` on top of the Geometric-Labs local tile
+Profile ``cr-0001.otp-frame.v0.1`` on top of the Geometric-Labs local tile
 profile ``geometric-labs-reference-v1``. See docs/03_shd_ccp_tile_binding.md.
 
 A frame is nine uint64 tiles:
@@ -18,7 +18,7 @@ from __future__ import annotations
 from geometric_labs.garner_crt import MODULUS
 from geometric_labs.tile_codec import FIELDS, decode_form2, decode_tile, encode_form2, encode_tile
 
-FRAME_PROFILE = "cr-0001.otp-frame.v0"
+FRAME_PROFILE = "cr-0001.otp-frame.v0.1"
 BASE_PROFILE = "geometric-labs-reference-v1"
 PASSWORD_BYTES = 32
 FRAGMENTS = PASSWORD_BYTES // 4

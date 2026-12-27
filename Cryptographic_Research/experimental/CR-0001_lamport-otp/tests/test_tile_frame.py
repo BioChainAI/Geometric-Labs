@@ -51,7 +51,7 @@ class TestFrameCodec(unittest.TestCase):
             "long": good + good[:1],
             "reordered": [good[0], good[2], good[1]] + good[3:],
             "spliced stream": good[:5] + encode_frame(4, PASSWORD, **(ROUTING | {"stream_slot": 8}))[5:],
-            "wrong fragment form": good[:3] + [good[3] | (1 << 40)] + good[4:],
+            "wrong fragment form": good[:3] + [good[3] | (1 << 60)] + good[4:],
             "wrong index form": [encode_tile(4, form_id=0, **ROUTING)] + good[1:],
             "noncanonical residue": [encode_tile(1000 << 20, form_id=2, **ROUTING)] + good[1:],
             "reserved index bits": [good[0] | (1 << 30)] + good[1:],

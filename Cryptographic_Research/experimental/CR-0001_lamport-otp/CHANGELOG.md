@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Changed
+- Frame profile `cr-0001.otp-frame.v0.1`: the base tile profile moved to wire format `einstein-tile/2`, which puts
+  `form_id` at bits 60–63 (SHD-CCP decision D1). The nine tiles carry the same fields; the vectors were regenerated and
+  `v0` frames do not decode. Open question Q1 is answered.
+
 ## [0.1.0] - 2026-10-19
 
 ### Added

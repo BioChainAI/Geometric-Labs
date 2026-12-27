@@ -273,6 +273,8 @@ $$
 
 ### 4.2 64-Bit Einstein Tile Bit-Layout & Form-Dependent Gate Byte
 
+> **Layout note (2026-12-27).** This section prints the layout of the published monograph (§6.1, Table 4), which the IDE checks papers against; it is wire format `einstein-tile/1`. New tiles, including the Cosmo-ID this IDE computes, use `einstein-tile/2`: the Form ID moves to bits `63:60` and every field printed above it here sits four bits lower (`cycle_step` `59:57`, `wheel_unit` `56:54`, `structure` `53:52`, `gate_byte` `51:44`, `step_mux` `43:40`; the South Halo is `59:52`). See [`spec_sync/einstein_tile_64bit_rfc.md`](../../spec_sync/einstein_tile_64bit_rfc.md).
+
 Every 64-bit SHD-QL / Einstein Tile word $T_{64} \in \{0,1\}^{64}$ is partitioned as follows (`[S6.bit_partition]`):
 
 $$

@@ -11,7 +11,7 @@ bindings/{c,rust,python,csharp,typescript}/
 tests/{wire-vectors,quadrance,tqf,32bit-crosscheck}/
 ```
 
-Deliver immutable 8-byte packet core, fixed Form ID at bits 40–43, explicit structure selector, big-endian serialization, two-u32 representation, stable golden vectors, exact integer/rational algorithms, and overflow behavior. No auth decisions encoded in a header byte; no unreviewed encoder version rewrite.
+Deliver immutable 8-byte packet core, fixed Form ID at bits 60–63, explicit structure selector, big-endian serialization, two-u32 representation, stable golden vectors, exact integer/rational algorithms, and overflow behavior. No auth decisions encoded in a header byte; no unreviewed encoder version rewrite.
 
 ## 2. Kernel-Registry — certification and ontology
 

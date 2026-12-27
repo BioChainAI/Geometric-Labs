@@ -28,13 +28,14 @@ def multiply(a, b):
 class GoldenConformance(unittest.TestCase):
     def test_tiles(self):
         data = load('v1_tiles_forms_0_15.json')
+        self.assertEqual(data['wire_format_id'], 'einstein-tile/2')
         for record in data['forms']:
             word = int(record['hex'],16)
-            self.assertEqual(word >> 56, 0x4d)
-            self.assertEqual((word >> 40)&15, record['form'])
+            self.assertEqual(word >> 60, record['form'])
+            self.assertEqual((word >> 52)&255, 0x4d)
             self.assertEqual(word & 0xffffffff,record['decoded']['payload'])
-        self.assertEqual(data['forms'][1]['hex'], '4d2461c001ff0101')
-        self.assertEqual(data['forms'][3]['hex'], '4d2463c03fc00000')
+        self.assertEqual(data['forms'][1]['hex'], '14d246c001ff0101')
+        self.assertEqual(data['forms'][3]['hex'], '34d246c03fc00000')
 
     def test_unit_table_and_s5(self):
         data = load('v1_hurwitz_and_s5_tree.json')

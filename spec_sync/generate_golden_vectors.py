@@ -7,7 +7,7 @@ import argparse
 import json
 import random
 from geometric_labs.hurwitz import H_ONE,H_TIER,HURWITZ_24_UNITS,h_mul,h_norm,gram_tqf,canonical_associate
-from geometric_labs.tile_codec import encode_tile,encode_form1,encode_form2,encode_form3,decode_tile
+from geometric_labs.tile_codec import WIRE_FORMAT_ID,encode_tile,encode_form1,encode_form2,encode_form3,decode_tile
 from geometric_labs.s5_hyperbolic_tree import step_s5_shift_add,abelian_shadow
 from geometric_labs.garner_crt import encode,closed_form_inverses,MODULUS
 from geometric_labs.blockchain.qcc_delta_chain import encode_chain
@@ -57,7 +57,7 @@ def build_vectors() -> dict[str,dict]:
     balancer=build_balancer(inputs)
     raw=[10,15,20,25,30,28,26,24,35,50]
     return {
-      'v1_tiles_forms_0_15.json':envelope({'forms':tiles,'form1_example':list(H_TIER),'form2_value':123456789,'form3_value':1.5}),
+      'v1_tiles_forms_0_15.json':envelope({'wire_format_id':WIRE_FORMAT_ID,'forms':tiles,'form1_example':list(H_TIER),'form2_value':123456789,'form3_value':1.5}),
       'v1_hurwitz_and_s5_tree.json':envelope({'units':HURWITZ_24_UNITS,'tier':H_TIER,
           'multiplication_table':[[h_mul(a,b) for b in HURWITZ_24_UNITS] for a in HURWITZ_24_UNITS],
           'canonical_associates':[canonical_associate(q) for q in HURWITZ_24_UNITS],

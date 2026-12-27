@@ -1,16 +1,16 @@
 # geometric-clock-pulse-v1 (local candidate)
 
-Wire format: `einstein-tile/1`, eight big-endian bytes. A semantic profile ID must
+Wire format: `einstein-tile/2`, eight big-endian bytes. A semantic profile ID must
 be supplied alongside the raw word; it cannot be inferred from the bits.
 
 | Bits | Field | Clock meaning |
 | --- | --- | --- |
-| 61–63 | cycle_step | p mod 8 |
-| 58–60 | wheel_unit | Index p mod 8; not a prime residue or certificate |
-| 56–57 | structure_selector | Explicit routing selector 0..3; default 0 |
-| 48–55 | gate_byte | Node p mod 30; valid clock nodes 0..29 |
-| 44–47 | step_mux | Zero |
-| 40–43 | form_id | Zero; opaque local pulse-counter payload |
+| 60–63 | form_id | Zero; opaque local pulse-counter payload |
+| 57–59 | cycle_step | p mod 8 |
+| 54–56 | wheel_unit | Index p mod 8; not a prime residue or certificate |
+| 52–53 | structure_selector | Explicit routing selector 0..3; default 0 |
+| 44–51 | gate_byte | Node p mod 30; valid clock nodes 0..29 |
+| 40–43 | step_mux | Zero |
 | 36–39 | stream_slot | Explicit slot 0..15; default 0 |
 | 32–35 | scale_reg | Zero |
 | 0–31 | core_word | p mod 2³²; deliberate wire rollover |

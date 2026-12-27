@@ -89,7 +89,7 @@ Generic packing preserves any valid 64-bit envelope and does not decode payload
 form semantics. No original codec, upstream profile or frozen vector is changed.
 
 The clock's **local** semantic profile is `geometric-clock-pulse-v1`, wire
-`einstein-tile/1`. Form 0 is opaque clock data: gate byte is node 0..29; payload
+`einstein-tile/2`. Form 0 is opaque clock data: gate byte is node 0..29; payload
 is the low 32 pulse bits; wheel is an index p mod 8; structure selector remains
 a two-bit routing field. All six channels are derived from the node, with phase
 index p mod 3 and braid (−1)^p. Six channels are never truncated into two bits.

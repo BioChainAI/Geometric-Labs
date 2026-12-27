@@ -1,4 +1,4 @@
-# 03: Frame profile `cr-0001.otp-frame.v0`
+# 03: Frame profile `cr-0001.otp-frame.v0.1`
 
 | | |
 | :--- | :--- |
@@ -44,9 +44,9 @@ A frame is 72 bytes on the wire. A raw 32-byte password plus a 4-byte counter wo
 
 ## Known conflicts and dependencies
 
-* **Form ID position.** The base profile puts `form_id` at bits 40–43. Draft RFC 01 in `SHD-CCP/geometric-engine-spec` uses bits 36–39, and the SHD-CCP Kernel Ontology uses bits 60–63. This profile goes through `geometric_labs.tile_codec`, so it will follow whichever position is chosen, but the vectors will change and a minor version of this profile will be needed. See Q1.
+* **Form ID position.** Settled: SHD-CCP decision D1 puts `form_id` at bits 60–63, and the base profile, draft RFC 01 and the Kernel Ontology all have it there. This profile goes through `geometric_labs.tile_codec`, so it moved with the base profile to wire format `einstein-tile/2`. Frames made before 2026-12-27 used `einstein-tile/1` and do not decode under it. See Q1.
 * **Form semantics.** Form 0 is "opaque uint32" and Form 2 is a "documented local choice" in the base profile. If the canonical Layer 0 RFC assigns them other meanings, this profile has to move to forms the ontology allocates for it (Q2).
 
 ## Kernel Ontology proposal (not yet submitted)
 
-If adopted, the fragment and index tiles would be proposed to `SHD-CCP_Kernel_Ontology/01_Incubator_Experimental/` as `[OPEN]` kernels with full `Bit_Allocation` maps. That submission waits on Q1, because the ontology requires the Form ID at bits 60–63, which conflicts with the base profile used here.
+If adopted, the fragment and index tiles would be proposed to `SHD-CCP_Kernel_Ontology/01_Incubator_Experimental/` as `[OPEN]` kernels with full `Bit_Allocation` maps. The Form ID position (Q1) no longer blocks that submission; the form allocation (Q2) still does.

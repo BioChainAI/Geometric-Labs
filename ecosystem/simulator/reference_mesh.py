@@ -74,7 +74,7 @@ def run_mesh():
         events = []
         for agent,point in zip(agents,((0,0,0),(4,0,0),(0,3,0))):
             handshake = http_post(url+'/v1/handshake',{'agent_id':agent.agent_id})
-            if not handshake['accepted'] or handshake['protocol'] != 'SHDCCP-EINSTEIN-1':
+            if not handshake['accepted'] or handshake['protocol'] != 'SHDCCP-EINSTEIN-2':
                 raise AssertionError('upstream protocol handshake mismatch')
             event = agent.observe(scene_id='geom-lab-triangle',point=point,claim='cubic reference sample')
             if sentinel in json.dumps(event):

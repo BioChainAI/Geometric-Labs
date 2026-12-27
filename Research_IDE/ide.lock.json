@@ -47,9 +47,9 @@
   "generator": "Tailwind CSS v3.4.19",
   "config": "tools/pages/tailwind/research-ide.config.cjs"
  },
- "sha256": "4c7ace83cb58713207199574fce084743cfe6bd970b8f774e22a9b0dc8798e8e",
- "bytes": 333294,
- "locked": "2026-11-07",
+ "sha256": "61a9e6afb0e36e264224c1bccfd5138574314ee6613e99a1268057fe5db77ea4",
+ "bytes": 333365,
+ "locked": "2026-12-27",
  "previous_ide_sha256": "fd25d067684ce6afc27d840532afd2e0ee8dccc0f8881c3205e0717d5588b24f",
  "assets": [
   {

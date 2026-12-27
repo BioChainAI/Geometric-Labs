@@ -1,0 +1,22 @@
+{
+  "schema": "biochain.geometric-labs.sanctioned-changes.v1",
+  "note": "Frozen files that were changed on purpose. The gate accepts exactly these bytes and no others; preservation.v1.json keeps the Wave 00 hashes.",
+  "changes": [
+    {
+      "wave": "form-id-60-63",
+      "date": "2026-12-27",
+      "report": "ecosystem/docs/status/FORM_ID_60_63.md",
+      "reason": "SHD-CCP decision D1: the Form ID sits at bits 60-63 in every tile. Wire format einstein-tile/2 replaces einstein-tile/1; field widths, order and payload semantics are unchanged.",
+      "sha256": {
+        "spec_sync/einstein_tile_64bit_rfc.md": "43f96b14674f6816dd4bbb7d3cd82c6c56e0e346ce75a0b851c7145750eeb71b",
+        "spec_sync/generate_golden_vectors.py": "ea8baeb52f083011d6a019894e9a1837a338b8384be787d6b6bf79c93cfa6fd1",
+        "spec_sync/golden_vectors/v1_quaternion_blockchain_merkle.json": "9df577b109ec249970580cb2e33acbe21b646b0d52da3733ff432834fc37274e",
+        "spec_sync/golden_vectors/v1_tiles_forms_0_15.json": "b1b9b6370b22de828d2f762899762466247aa31d94a8ecb858b80e1be0ff7370",
+        "src/geometric_labs/tile_codec.py": "f7d46b3e1b829f35f80d2a48eecb8ce07247c480c0d7ff750973079e5bb9abe9",
+        "verification/04_quaternion_blockchain/test_south_halo_and_merkle12.py": "7b493a0a2a133285265187b8466b0732450be3c24b0b6acb36c9d8a4837f990e",
+        "verification/test_golden_vectors.py": "b4e82f196008c72732f3d38b7e5cd791b62dea42c170e678cefaf3dfc9977753",
+        "verification/verify_geometric_labs_suite.py": "602e8c17fb099b2543ba5dc3e9d35b9e8a6df45e9ea9ca15252a061eae678193"
+      }
+    }
+  ]
+}

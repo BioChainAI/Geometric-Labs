@@ -10,7 +10,7 @@
       "git_url": "https://github.com/BioChainAI/FractalOS-runtime.git"
     },
     "Kernel-Registry": {
-      "commit": "c94efcd43f690fadce8b4be33126bdb699dadbde",
+      "commit": "30b78d4ec3a0544b7b6c2d605f5332a9ffccb2c5",
       "git_url": "https://github.com/BioChainAI/Kernel-Registry.git"
     },
     "Manifold-Projection": {
@@ -18,15 +18,15 @@
       "git_url": "https://github.com/BioChainAI/Manifold-Projection.git"
     },
     "PolyShard-Agent": {
-      "commit": "094c2856abaac02cdbef64c848fccea6e13cb95f",
+      "commit": "e180f460c2fbd36d2f06722d625159b8888165b8",
       "git_url": "https://github.com/BioChainAI/PolyShard-Agent.git"
     },
     "Polycentric-Orchestrator": {
-      "commit": "bc0bbad6d28ebc54dee36b440be2b1db92898805",
+      "commit": "7deadc9d4ca547bf087ecd454c9a6379e3ebe7b2",
       "git_url": "https://github.com/BioChainAI/Polycentric-Orchestrator.git"
     },
     "SHD-CCP-core": {
-      "commit": "154685b2cc65ed5120e36ad733c03f550760a09b",
+      "commit": "629ea8554210cbd25a8df9313c4ee5210898a56d",
       "git_url": "https://github.com/BioChainAI/SHD-CCP-core.git"
     }
   },

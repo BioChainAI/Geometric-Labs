@@ -7,7 +7,7 @@
 | **Version** | 0.1.0 (see [CHANGELOG](CHANGELOG.md)) |
 | **Algorithm** | Lamport hash-chain one-time passwords (Lamport 1981; S/KEY, RFC 1760; OTP, RFC 2289) |
 | **Upstream reference** | [`Hanzxc/lamport-otp`](https://github.com/Hanzxc/lamport-otp) at `e658632c850f63aeb5c14accc5d5b9fb94248e78`. Used as a behavioural reference only, because it declares no license. No upstream code is vendored. |
-| **Frame profile** | `cr-0001.otp-frame.v0` on the Geometric-Labs tile profile `geometric-labs-reference-v1` |
+| **Frame profile** | `cr-0001.otp-frame.v0.1` on the Geometric-Labs tile profile `geometric-labs-reference-v1` |
 
 ## Question
 
@@ -34,7 +34,7 @@ Conclusion for v0.1.0: keep a standard hash as the one-way core. The geometric a
 | [`docs/00_upstream_analysis.md`](docs/00_upstream_analysis.md) | What the upstream does and where it falls short |
 | [`docs/01_threat_model.md`](docs/01_threat_model.md) | Assets, adversaries, properties and non-goals |
 | [`docs/02_geometric_adaptation.md`](docs/02_geometric_adaptation.md) | Tracks E1–E3, method and results |
-| [`docs/03_shd_ccp_tile_binding.md`](docs/03_shd_ccp_tile_binding.md) | Normative draft of `cr-0001.otp-frame.v0` |
+| [`docs/03_shd_ccp_tile_binding.md`](docs/03_shd_ccp_tile_binding.md) | Normative draft of `cr-0001.otp-frame.v0.1` |
 | [`docs/04_open_questions.md`](docs/04_open_questions.md) | What blocks promotion |
 | [`docs/references.md`](docs/references.md) | Bibliography |
 | `src/geometric_lamport/` | `lamport.py` (B), `hurwitz_walk.py` (E1), `tile_frame.py` (E3) |

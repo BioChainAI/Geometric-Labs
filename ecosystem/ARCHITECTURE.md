@@ -78,7 +78,7 @@ Canonical Einstein Tile bytes are fixed to versioned protocol; the envelope is i
   "handshake_version": 2,
   "agent_id": "polyshard:example",
   "nonce": "base64-cryptographically-random",
-  "tile_protocols": ["SHDCCP-EINSTEIN-1"],
+  "tile_protocols": ["SHDCCP-EINSTEIN-2"],
   "certified_kernel_digests": ["sha256:..."],
   "clock": {"domain": "node-monotonic-1", "epoch": "e42", "uncertainty_ns": 500000},
   "geometry": {"frame_id": "sensor-A", "calibration_digest": "sha256:..."},

@@ -58,6 +58,6 @@ A 64-bit tile has a 32-bit payload in the Geometric-Labs local profile, or 52 bi
 | :--- | :--- | :--- | :--- |
 | One-way function | E1 failed, E2 broken or out of scope | Yes | SHA-256 (pluggable) |
 | Representation | Optional views | No | Allowed, labelled non-authenticating |
-| Transport | SHD-CCP tile frame | No | `cr-0001.otp-frame.v0` |
+| Transport | SHD-CCP tile frame | No | `cr-0001.otp-frame.v0.1` |
 
 The research outcome is therefore a **hybrid**: a classical hash supplies the security, and the SHD-CCP geometric protocol supplies addressing, framing and routing.

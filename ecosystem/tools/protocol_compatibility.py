@@ -38,7 +38,7 @@ def receive(raw, *, wire_format_id, semantic_profile_id, byte_order='big-endian'
         raise ValueError('semantic profile mismatch')
     if not isinstance(raw, bytes) or len(raw) != 8:
         raise ValueError('exactly eight wire bytes required')
-    form = (int.from_bytes(raw, 'big') >> 40) & 15
+    form = int.from_bytes(raw, 'big') >> 60
     if not semantic_decode:
         return {'form_id': form, 'opaque': True, 'semantic_unresolved': True}
     if form not in contract['profiles'][semantic_profile_id]['semantic_decoders']:
@@ -109,12 +109,12 @@ def run_gate():
     sys.path.insert(0, str(glab.BASE.parent/'src'))
     from geometric_labs.tile_codec import FIELDS as LOCAL_FIELDS, encode_tile, decode_tile
     core = glab.BASE/'workspaces/SHD-CCP-core'
-    spec_path = core/'spec/shdccp_einstein_v1.json'
+    spec_path = core/'spec/shdccp_einstein_v2.json'
     spec = json.loads(spec_path.read_text())
     spec_fields = {f['name']: (f['lsb'], f['width']) for f in spec['fixed_fields']}
     python_fields = {name: (lsb,width) for name,lsb,width in FIELDS}
     local_fields = {'core': (0,32)} | {upstream: LOCAL_FIELDS[local] for upstream,local in ALIASES.items() if upstream != 'core'}
-    if spec['wire_word_bytes'] != 8 or spec['wire_byte_order'] != 'big-endian' or spec['spec_id'] != 'SHDCCP-EINSTEIN-1':
+    if spec['wire_word_bytes'] != 8 or spec['wire_byte_order'] != 'big-endian' or spec['spec_id'] != 'SHDCCP-EINSTEIN-2':
         raise AssertionError('upstream envelope spec mismatch')
     if not spec_fields == python_fields == local_fields:
         raise AssertionError('fixed field positions differ')
@@ -157,9 +157,9 @@ def run_gate():
         {'forms':[2], 'issue':'local 10/10/10 packing not standardized upstream'},
         {'forms':list(range(4,16)), 'issue':'named Codex forms have no complete upstream semantic codec'}]
     return {'schema':'biochain.protocol-compatibility-report.v1','status':'PASS',
-            'wire_format_id':'einstein-tile/1','semantic_profiles':['glab-local-v1','shdccp-proposed-v1'],
+            'wire_format_id':'einstein-tile/2','semantic_profiles':['glab-local-v1','shdccp-proposed-v1'],
             'semantic_compatible':False,'semantic_gaps':gaps,'packet_cases':len(cases),
-            'form_id_bits':[40,43],'byte_order':'big-endian','c_api':'two-u32 on native host (not an actual 32-bit host run)',
+            'form_id_bits':[60,63],'byte_order':'big-endian','c_api':'two-u32 on native host (not an actual 32-bit host run)',
             'compiler':compiler,'upstream_c_test':upstream_result,'import_origins':origins,
             'fixture_sha256':{str(p.relative_to(glab.BASE.parent)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (spec_path,vectors_path,local_path)}}
 
