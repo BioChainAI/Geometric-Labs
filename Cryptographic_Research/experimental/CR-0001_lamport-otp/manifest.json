@@ -28,7 +28,7 @@
   {"id": "E3", "title": "SHD-CCP nine-tile OTP frame", "status": "[HEURISTIC]"}
  ],
  "profiles": {
-  "frame": "cr-0001.otp-frame.v0",
+  "frame": "cr-0001.otp-frame.v0.1",
   "tile": "geometric-labs-reference-v1"
  },
  "dependencies": {

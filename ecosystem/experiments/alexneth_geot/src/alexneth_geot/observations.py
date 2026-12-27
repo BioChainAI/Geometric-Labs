@@ -18,7 +18,7 @@ def descriptor(tensor,model_digest,*,purpose,consent,source_ref):
     values=tensor.detach().cpu().float().contiguous().flatten().tolist()
     if any(not math.isfinite(v) for v in values):raise ValueError('nonfinite descriptor')
     blob=struct.pack('<'+'f'*len(values),*values)
-    record={'schema':SCHEMA,'semantic_profile_id':PROFILE,'wire_format_id':'einstein-tile/1',
+    record={'schema':SCHEMA,'semantic_profile_id':PROFILE,'wire_format_id':'einstein-tile/2',
             'tile_semantic_profile_id':'shdccp-proposed-v1','supported_tile_form_ids':[3],
             'tensor':{'sha256':hashlib.sha256(blob).hexdigest(),'dtype':'float32','byte_order':'little-endian',
                       'shape':list(tensor.shape),'layout':'voxel-major-contiguous','bytes':len(blob)},
@@ -32,7 +32,7 @@ def descriptor(tensor,model_digest,*,purpose,consent,source_ref):
 def validate(record,blob):
     if record.get('schema')!=SCHEMA or record.get('semantic_profile_id')!=PROFILE:
         raise ValueError('unknown visual sidecar schema/profile')
-    if record.get('wire_format_id')!='einstein-tile/1' or record.get('tile_semantic_profile_id')!='shdccp-proposed-v1' or record.get('supported_tile_form_ids')!=[3]:
+    if record.get('wire_format_id')!='einstein-tile/2' or record.get('tile_semantic_profile_id')!='shdccp-proposed-v1' or record.get('supported_tile_form_ids')!=[3]:
         raise ValueError('unsupported wire/tile profile')
     if record.get('purpose')!='visual_reference' or 'visual_descriptor_share' not in record.get('consent_scopes',[]):
         raise PermissionError('export policy denied')

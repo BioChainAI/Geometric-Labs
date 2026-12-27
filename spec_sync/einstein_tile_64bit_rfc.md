@@ -1,4 +1,4 @@
-# Einstein Tile reference profile v1
+# Einstein Tile reference profile, wire format einstein-tile/2
 
 Status: local implementation profile derived from the attached blueprint and
 Python runner, pending the canonical Layer 0 RFC. This is not an upstream spec
@@ -8,19 +8,34 @@ All wire words are unsigned 64-bit integers, serialized big-endian. Header:
 
 | Bits | Field | Width |
 |---|---|---|
-| 61–63 | cycle_step | 3 |
-| 58–60 | wheel_idx (index, not wheel residue) | 3 |
-| 56–57 | struct_sel | 2 |
-| 48–55 | gate_byte | 8 |
-| 44–47 | step_mux | 4 |
-| 40–43 | form_id | 4 |
+| 60–63 | form_id | 4 |
+| 57–59 | cycle_step | 3 |
+| 54–56 | wheel_idx (index, not wheel residue) | 3 |
+| 52–53 | struct_sel | 2 |
+| 44–51 | gate_byte | 8 |
+| 40–43 | step_mux | 4 |
 | 36–39 | stream_slot | 4 |
 | 32–35 | scale_reg | 4 |
 | 0–31 | payload | 32 |
 
-The South Halo is bits 56–63, an eight-bit routing label, never an authenticator.
+The South Halo is bits 52–59, an eight-bit routing label, never an authenticator.
+`tile >> 52` gives the Form ID and the South Halo together.
+
 Stream IDs combine `(struct_sel << 4) | stream_slot`.
 Out-of-range values raise ValueError rather than silently masking.
+
+## Change from einstein-tile/1
+
+Until 2026-12-27 this profile put `form_id` at bits 40–43 and the fields above it
+four bits higher. [SHD-CCP decision D1](https://github.com/BioChainAI/SHD-CCP/tree/main/decisions/D1-form-id-position)
+fixed the Form ID at bits 60–63 for every BioChain tile. Field widths, field
+order and payload semantics did not change, so the fixture profile keeps its
+name; only the wire format is new. The fields are those of `SHDCCP-EINSTEIN-2`
+in SHD-CCP-core. The bits cannot show which format wrote them: a stream must
+declare `einstein-tile/1` or `einstein-tile/2`, and `tile_codec.upgrade_v1`
+converts the older one without loss. The Fifteen Lemmas monograph (§6.1,
+Table 4) and the original master suite print the einstein-tile/1 layout and are
+kept as published.
 
 ## Payload forms
 

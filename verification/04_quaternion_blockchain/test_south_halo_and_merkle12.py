@@ -23,6 +23,13 @@ class Verification(unittest.TestCase):
         with self.assertRaises(ValueError): encode_tile(cycle_step=8)
         with self.assertRaises(ValueError): decode_tile(2**64)
 
+    def test_form_id_is_the_first_hex_digit_and_v1_upgrades(self):
+        # SHD-CCP-core golden vectors: the same fields under einstein-tile/1 and /2.
+        self.assertEqual(upgrade_v1(0x69a5412304112233),0x169a542304112233)
+        self.assertEqual(decode_tile(0x169a542304112233),{'form_id':1,'cycle_step':3,'wheel_idx':2,'struct_sel':1,
+            'gate_byte':0xa5,'step_mux':4,'stream_slot':2,'scale_reg':3,'payload':0x04112233})
+        self.assertEqual({upgrade_v1(1<<b) for b in range(64)},{1<<b for b in range(64)})
+
     def test_typed_cores(self):
         for q in ((0,-126,126,0),(127,-127,127,-127),(2,0,0,0),(1,-1,1,1)):
             self.assertEqual(decode_form1(encode_form1(q)),q)

@@ -2,12 +2,17 @@
 
 See spec_sync/einstein_tile_64bit_rfc.md: forms 0 and 4–15 are opaque
 because shape layouts were not supplied. No invented shape semantics.
+
+Field positions are SHDCCP-EINSTEIN-2 (wire format einstein-tile/2): the Form ID
+is at bits 60-63, by SHD-CCP decision D1. Tiles written under einstein-tile/1,
+with the Form ID at bits 40-43, are converted with upgrade_v1.
 """
 import struct
 from .hurwitz import validate, canonical_associate
 from .garner_crt import encode as crt_encode, decode as crt_decode
-FIELDS = {'cycle_step':(61,3),'wheel_idx':(58,3),'struct_sel':(56,2),
-          'gate_byte':(48,8),'step_mux':(44,4),'form_id':(40,4),
+WIRE_FORMAT_ID = 'einstein-tile/2'
+FIELDS = {'form_id':(60,4),'cycle_step':(57,3),'wheel_idx':(54,3),'struct_sel':(52,2),
+          'gate_byte':(44,8),'step_mux':(40,4),
           'stream_slot':(36,4),'scale_reg':(32,4)}
 
 def encode_tile(payload: int = 0, **headers: int) -> int:
@@ -29,10 +34,16 @@ def decode_tile(tile: int) -> dict[str,int]:
         raise ValueError("tile must be uint64")
     return {name:(tile>>shift)&((1<<width)-1) for name,(shift,width) in FIELDS.items()} | {'payload':tile&0xffffffff}
 
+def upgrade_v1(tile: int) -> int:
+    """An einstein-tile/1 word as einstein-tile/2: the Form moves from bits 40-43 to 60-63."""
+    if type(tile) is not int or not 0<=tile<2**64:
+        raise ValueError("tile must be uint64")
+    return ((tile>>40)&15)<<60 | (tile>>44)<<40 | tile&0xffffffffff
+
 def match_south_halo(tile_u64: int, expected_halo: int) -> bool:
     if type(tile_u64) is not int or not 0<=tile_u64<2**64 or type(expected_halo) is not int or not 0<=expected_halo<256:
         raise ValueError("uint64 tile and uint8 halo required")
-    return tile_u64>>56==expected_halo
+    return (tile_u64>>52)&0xff==expected_halo
 
 def encode_form1(q: tuple[int,int,int,int], **headers: int) -> int:
     """Seven-bit nonnegative dw, three signed bytes; reject truncation."""

@@ -22,7 +22,7 @@
           "wheel_idx": 3
         },
         "form": 0,
-        "hex": "4d2460c012345678",
+        "hex": "04d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -38,7 +38,7 @@
           "wheel_idx": 3
         },
         "form": 1,
-        "hex": "4d2461c001ff0101",
+        "hex": "14d246c001ff0101",
         "semantics": "Hurwitz doubled coordinates"
       },
       {
@@ -54,7 +54,7 @@
           "wheel_idx": 3
         },
         "form": 2,
-        "hex": "4d2462c01f124245",
+        "hex": "24d246c01f124245",
         "semantics": "three 10-bit CRT residues"
       },
       {
@@ -70,7 +70,7 @@
           "wheel_idx": 3
         },
         "form": 3,
-        "hex": "4d2463c03fc00000",
+        "hex": "34d246c03fc00000",
         "semantics": "big-endian IEEE-754 binary32"
       },
       {
@@ -86,7 +86,7 @@
           "wheel_idx": 3
         },
         "form": 4,
-        "hex": "4d2464c012345678",
+        "hex": "44d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -102,7 +102,7 @@
           "wheel_idx": 3
         },
         "form": 5,
-        "hex": "4d2465c012345678",
+        "hex": "54d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -118,7 +118,7 @@
           "wheel_idx": 3
         },
         "form": 6,
-        "hex": "4d2466c012345678",
+        "hex": "64d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -134,7 +134,7 @@
           "wheel_idx": 3
         },
         "form": 7,
-        "hex": "4d2467c012345678",
+        "hex": "74d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -150,7 +150,7 @@
           "wheel_idx": 3
         },
         "form": 8,
-        "hex": "4d2468c012345678",
+        "hex": "84d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -166,7 +166,7 @@
           "wheel_idx": 3
         },
         "form": 9,
-        "hex": "4d2469c012345678",
+        "hex": "94d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -182,7 +182,7 @@
           "wheel_idx": 3
         },
         "form": 10,
-        "hex": "4d246ac012345678",
+        "hex": "a4d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -198,7 +198,7 @@
           "wheel_idx": 3
         },
         "form": 11,
-        "hex": "4d246bc012345678",
+        "hex": "b4d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -214,7 +214,7 @@
           "wheel_idx": 3
         },
         "form": 12,
-        "hex": "4d246cc012345678",
+        "hex": "c4d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -230,7 +230,7 @@
           "wheel_idx": 3
         },
         "form": 13,
-        "hex": "4d246dc012345678",
+        "hex": "d4d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -246,7 +246,7 @@
           "wheel_idx": 3
         },
         "form": 14,
-        "hex": "4d246ec012345678",
+        "hex": "e4d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       },
       {
@@ -262,10 +262,11 @@
           "wheel_idx": 3
         },
         "form": 15,
-        "hex": "4d246fc012345678",
+        "hex": "f4d246c012345678",
         "semantics": "opaque; shape semantics unspecified"
       }
-    ]
+    ],
+    "wire_format_id": "einstein-tile/2"
   },
   "integer_encoding": "JSON decimal integers; uint64 tiles are fixed 16-digit hex strings",
   "profile": "geometric-labs-reference-v1",

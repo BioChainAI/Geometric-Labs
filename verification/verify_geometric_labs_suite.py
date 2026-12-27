@@ -477,10 +477,11 @@ def verify_pillar_4_quaternion_blockchain() -> Dict[str, object]:
         step_mux: int, stream_slot: int, scale_reg: int, h_quat: HQuat
     ) -> int:
         south_halo = ((cycle_step & 0x7) << 5) | ((wheel_idx & 0x7) << 2) | (struct_sel & 0x3)
-        mid_16 = ((step_mux & 0xF) << 12) | (1 << 8) | ((stream_slot & 0xF) << 4) | (scale_reg & 0xF)
+        # einstein-tile/2: Form ID at bits 60-63 (SHD-CCP decision D1)
+        mid_12 = ((step_mux & 0xF) << 8) | ((stream_slot & 0xF) << 4) | (scale_reg & 0xF)
         dw, dx, dy, dz = h_quat
         core_32 = ((dw & 0x7F) << 24) | ((dx & 0xFF) << 16) | ((dy & 0xFF) << 8) | (dz & 0xFF)
-        return (south_halo << 56) | ((gate_byte & 0xFF) << 48) | (mid_16 << 32) | core_32
+        return (1 << 60) | (south_halo << 52) | ((gate_byte & 0xFF) << 44) | (mid_12 << 32) | core_32
 
     # Build a 12-Layer Quaternion State G = (G_1, ..., G_12) and compute bottom-up 256-bit Merkle root tau_1(G)
     layers_12 = [

@@ -36,7 +36,8 @@ class LiveCheckouts(unittest.TestCase):
                  'coder_hash':'sha256:reference-only','test_vectors_hash':'sha256:reference-only'}
         self.assertEqual(validate_candidate(valid),(True,'candidate_structurally_valid_only'))
         self.assertEqual(validate_candidate(valid|{'status':'CERTIFIED'}),(False,'self_certification_forbidden'))
-        self.assertEqual(validate_candidate(valid|{'fields':[{'lsb':40,'width':4}]}),(False,'fixed_header_overwrite'))
+        for lsb in (40,60):
+            self.assertEqual(validate_candidate(valid|{'fields':[{'lsb':lsb,'width':4}]}),(False,'fixed_header_overwrite'))
 
     def test_clean_release_lock(self):
         self.assertEqual(glab.check_lock(),0)

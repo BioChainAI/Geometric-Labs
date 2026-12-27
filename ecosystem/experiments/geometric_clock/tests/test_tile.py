@@ -10,8 +10,8 @@ from geometric_clock.engine.tile import FIELD_LAYOUT
 def test_einstein_tile_packing():
     tile = EinsteinTile(cycle_step=2, wheel_unit=3, structure_selector=1, gate_byte=36,
                         step_mux=6, form_id=0, stream_slot=12, scale_reg=0, core_word=0x12345678)
-    assert tile.pack() == 0x4d2460c012345678
-    assert tile.to_bytes() == bytes.fromhex('4d2460c012345678')
+    assert tile.pack() == 0x04d246c012345678
+    assert tile.to_bytes() == bytes.fromhex('04d246c012345678')
     assert EinsteinTile.unpack(tile.pack()) == tile
     assert EinsteinTile.from_bytes(tile.to_bytes()) == tile
 

@@ -6,11 +6,11 @@ Form-0 quaternion proposal. Generic packing validates widths, not shape semantic
 from dataclasses import dataclass
 from typing import ClassVar, Tuple
 
-WIRE_FORMAT_ID = 'einstein-tile/1'
+WIRE_FORMAT_ID = 'einstein-tile/2'
 SEMANTIC_PROFILE_ID = 'geometric-clock-pulse-v1'
 FIELD_LAYOUT: Tuple[Tuple[str, int, int], ...] = (
-    ('cycle_step', 61, 3), ('wheel_unit', 58, 3), ('structure_selector', 56, 2),
-    ('gate_byte', 48, 8), ('step_mux', 44, 4), ('form_id', 40, 4),
+    ('form_id', 60, 4), ('cycle_step', 57, 3), ('wheel_unit', 54, 3),
+    ('structure_selector', 52, 2), ('gate_byte', 44, 8), ('step_mux', 40, 4),
     ('stream_slot', 36, 4), ('scale_reg', 32, 4), ('core_word', 0, 32))
 
 

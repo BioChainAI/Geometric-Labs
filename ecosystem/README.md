@@ -43,7 +43,7 @@ to those files still fail; archive links do not require rewriting old hashes.
 
 * Manifest v1: exact URLs, roles, dependency DAG and optional legacy BioChain-AI.
 * Lock v1: exact seven SHAs, URLs and canonical-manifest SHA-256.
-* Profile gate v1: `einstein-tile/1`, `glab-local-v1` (explicit alias for existing
+* Profile gate v1: `einstein-tile/2`, `glab-local-v1` (explicit alias for existing
   fixture label `geometric-labs-reference-v1`), and `shdccp-proposed-v1`.
 * [Compatibility matrix](docs/PROTOCOL_COMPATIBILITY.md): fixed-bit agreement is
   tested separately from unresolved Form 0/1/2/4–15 semantic differences.

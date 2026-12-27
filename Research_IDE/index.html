@@ -891,13 +891,14 @@
       const streamSlot = (hHigh >>> 4) & 0x0f;
       const scaleReg = revIndex % 4;
 
+      // einstein-tile/2: Form ID at bits 60-63 (SHD-CCP decision D1).
       const header32 = (
-        ((kCycle & 0x7) << 29) |
-        ((uIndex & 0x7) << 26) |
-        ((structIdx & 0x3) << 24) |
-        ((southHaloGate & 0xff) << 16) |
-        ((muxStep24 & 0x0f) << 12) |
-        ((formId & 0x0f) << 8) |
+        ((formId & 0x0f) << 28) |
+        ((kCycle & 0x7) << 25) |
+        ((uIndex & 0x7) << 22) |
+        ((structIdx & 0x3) << 20) |
+        ((southHaloGate & 0xff) << 12) |
+        ((muxStep24 & 0x0f) << 8) |
         ((streamSlot & 0x0f) << 4) |
         (scaleReg & 0x0f)
       ) >>> 0;
