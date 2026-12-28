@@ -10,7 +10,7 @@ and 100 seeded words. Upstream C tests compile with warnings as errors.
 |---|---|
 | fixed_header_match | PASS: aliases mapped explicitly; complete 64-bit field coverage |
 | byte_order | PASS: eight-byte big-endian round trips through C/Python/local codec |
-| Form ID | PASS: bits 60–63 (`einstein-tile/2`, SHD-CCP decision D1), valid values and C rejection of form 16 |
+| Form ID | PASS: bits 60–63 (`einstein-tile/2`, SHD-CCP decision D1, default layout 1), valid values and C rejection of form 16 |
 | supported_form_round_trip | PASS: local Form 1/2/3 semantic fixtures; upstream raw envelopes and Form 3 only |
 | reserved_bits | PASS: local Form 1 bit31/parity/-128 and Form 2 top bits reject |
 | unsupported_form_fails_closed | PASS: opaque forwarding explicit; semantic decode unavailable forms rejected |

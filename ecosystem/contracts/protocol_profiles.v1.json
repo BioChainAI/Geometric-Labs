@@ -1,7 +1,7 @@
 {
   "schema": "biochain.protocol-compatibility.v1",
   "wire_format_id": "einstein-tile/2",
-  "superseded_wire_format_ids": {"einstein-tile/1": "Form ID at bits 40-43; convert with geometric_labs.tile_codec.upgrade_v1"},
+  "superseded_wire_format_ids": {"einstein-tile/1": "Legacy layout, for reference only: Form ID at bits 40-43; convert with geometric_labs.tile_codec.upgrade_v1"},
   "byte_order": "big-endian",
   "profiles": {
     "glab-local-v1": {
