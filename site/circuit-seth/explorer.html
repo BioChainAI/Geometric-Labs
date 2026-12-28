@@ -724,12 +724,12 @@
               <span>Interactive 64-Bit Einstein Tile Register Map ($\text{Bits } [63:0]$)</span>
               <span id="active-form-label" class="text-xs mono px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Form 3 (Open Problem 1 Branch Codec)</span>
             </h3>
-            <p class="text-xs text-slate-400">Click any bit cell to toggle it ($0 \leftrightarrow 1$) or hover to inspect its exact hardware assignment in $M_{\text{GET}}$ (Definition 5.3)</p>
+            <p class="text-xs text-slate-400">Click any bit cell to toggle it ($0 \leftrightarrow 1$) or hover to inspect its assignment. The paper (Definition 5.3) prints the Form ID at bits 43–40; here it leads the word at bits 63–60 and the fields above it sit four bits lower, as SHD-CCP decided. The word is layout 8, the RFC 01 tile, of the <a href="https://github.com/BioChainAI/SHD-CCP/blob/main/SHD-CCP_Kernel_Ontology/00_Ontology_Core/default_layouts.md" target="_blank" rel="noopener" class="text-amber-300" style="text-decoration:underline">twelve default kernel layouts</a>: this page names the 52 bits that layout leaves open.</p>
           </div>
           <div class="flex items-center gap-3 mono text-xs">
             <div class="bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
               <span class="text-slate-400">64-Bit Hex:</span>
-              <span id="reg-hex-readout" class="text-amber-400 font-bold ml-1">0x093B0412001040C5</span>
+              <span id="reg-hex-readout" class="text-amber-400 font-bold ml-1">0x34AAF218458EC325</span>
             </div>
             <button onclick="randomizeRegisterBits()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Load Sample State</button>
           </div>
@@ -738,16 +738,16 @@
         <!-- Colour Legend for Bit Fields -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mono">
           <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
-            <div class="font-bold text-amber-300">Bits [63:56] — South Halo (8b)</div>
-            <div class="text-[11px] text-slate-300 mt-0.5">30-Wheel [63:62] • Sheet $\sigma$ [61] • Branch $j$ [60:59] • Step $k$ [58:56]</div>
+            <div class="font-bold text-amber-300">Bits [59:52] — South Halo (8b)</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">30-Wheel [59:58] • Sheet $\sigma$ [57] • Branch $j$ [56:55] • Step $k$ [54:52]</div>
           </div>
           <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30">
-            <div class="font-bold text-purple-300">Bits [55:48] — Gate Byte (8b)</div>
-            <div class="text-[11px] text-slate-300 mt-0.5">Holonomy Lock [55] • $C_3\times C_2$ ID [54:52] • Erasure Mask $[b_2,b_1,b_0]$ [51:49] • Parity [48]</div>
+            <div class="font-bold text-purple-300">Bits [51:44] — Gate Byte (8b)</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Holonomy Lock [51] • $C_3\times C_2$ ID [50:48] • Erasure Mask $[b_2,b_1,b_0]$ [47:45] • Parity [44]</div>
           </div>
           <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
-            <div class="font-bold text-cyan-300">Bits [47:32] — Scale &amp; Control (16b)</div>
-            <div class="text-[11px] text-slate-300 mt-0.5">Track/Op Mode [47:44] • Form ID [43:40] • Dyadic Boost $2^k C_0$ / Apex $s$ [39:32]</div>
+            <div class="font-bold text-cyan-300">Bits [63:60] — Form ID, [43:32] — Control</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Form ID [63:60] • Track/Op Mode [43:40] • Dyadic Boost $2^k C_0$ / Apex $s$ [39:32]</div>
           </div>
           <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
             <div class="font-bold text-emerald-300">Bits [31:0] — Core Word (32b)</div>
@@ -758,22 +758,22 @@
         <!-- 64-Bit Interactive Grid (2 rows of 32 bits for clean desktop/mobile legibility) -->
         <div class="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800 overflow-x-auto">
           <div class="text-[11px] mono text-slate-400 flex justify-between">
-            <span>UPPER WORD: Bits [63 : 32] (South Halo Header • Gate Byte • Control Nibbles • Scale Boost Register)</span>
+            <span>UPPER WORD: Bits [63 : 32] (Form ID • South Halo • Gate Byte • Track Nibble • Scale Boost Register)</span>
             <span>MSB &larr; &rarr; Bit 32</span>
           </div>
-          <div id="bit-grid-upper" class="grid grid-cols-16 sm:grid-cols-32 gap-1 min-w-[680px]"></div>
+          <div id="bit-grid-upper" class="grid gap-1 min-w-[680px]" style="grid-template-columns:repeat(32,minmax(0,1fr))"></div>
 
           <div class="text-[11px] mono text-slate-400 flex justify-between pt-2">
             <span>LOWER WORD: Bits [31 : 0] (32-Bit Core Algebraic Payload — Form 1 / Form 2 / Form 3)</span>
             <span>Bit 31 &larr; &rarr; LSB (Bit 0)</span>
           </div>
-          <div id="bit-grid-lower" class="grid grid-cols-16 sm:grid-cols-32 gap-1 min-w-[680px]"></div>
+          <div id="bit-grid-lower" class="grid gap-1 min-w-[680px]" style="grid-template-columns:repeat(32,minmax(0,1fr))"></div>
         </div>
 
         <!-- Live Bit Inspector Bar -->
         <div id="bit-inspector-bar" class="bg-slate-900/90 rounded-xl p-4 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
-            <div class="text-xs mono text-amber-400 font-bold" id="inspected-bit-title">Bit [58:56] — South Halo Spinor Clock Step k = n mod 8</div>
+            <div class="text-xs mono text-amber-400 font-bold" id="inspected-bit-title">Bit [54:52] — South Halo Spinor Clock Step k = n mod 8</div>
             <div class="text-xs text-slate-300" id="inspected-bit-desc">Holds the exact 3-bit projective Gaussian step k in {0..7}. Spread s_k = sin²(kπ/4) equals 1 at k=2 (Onload) and k=6 (Offload), and 0 at k=0,4.</div>
           </div>
           <div class="mono text-xs bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 shrink-0" id="inspected-bit-decoded">
@@ -813,7 +813,7 @@
             <p class="text-slate-300 leading-relaxed">
               Instead of dividing by $3$ in floating point, the core tile stores the exact integer sum
               $$S_{\text{core}} = 3\mu_{\text{core}} = \sum_{j=0}^2 B_j^{-1} \mu_j = v_0 + v_1 + v_2 \in \mathbb{Z}^3$$
-              along with the 4-record quaternion parity lock $H_1 H_2 H_3 H_4 = 1$ ($H_4 = (H_1 H_2 H_3)^{-1}$). If any branch $e \in \{0,1,2\}$ is erased during medium traversal ($b_e = 0$ in Gate Byte $[51:49]$), the decoder $D_e$ reconstructs it bit-exactly in $O(1)$ integer additions (Prop. 3.10(1)):
+              along with the 4-record quaternion parity lock $H_1 H_2 H_3 H_4 = 1$ ($H_4 = (H_1 H_2 H_3)^{-1}$). If any branch $e \in \{0,1,2\}$ is erased during medium traversal ($b_e = 0$ in Gate Byte $[47:45]$), the decoder $D_e$ reconstructs it bit-exactly in $O(1)$ integer additions (Prop. 3.10(1)):
               $$v_e = B_e^{-1}\mu_e = S_{\text{core}} - B_{j_1}^{-1}\mu_{j_1} - B_{j_2}^{-1}\mu_{j_2}, \quad \mu_e = B_e v_e$$
             </p>
           </div>
@@ -2075,12 +2075,13 @@
 
     function initDefaultRegisterBits() {
       // Set a meaningful default 64-bit word:
-      // South Halo [63:56]: 30-wheel=01, sheet=0(+1), j=01 (branch 1), k=010 (step 2 Onload) -> 0b01001010 = 0x4A
-      // Gate Byte [55:48]: Holonomy=1, C3xC2=010, ErasureMask=[1,1,1], Parity=1 -> 0b10101111 = 0xAF
-      // Control [47:40]: Track=0010 (Track B), Form=0011 (Form 3) -> 0x23
+      // Form ID [63:60]: 0011 (Form 3) -> 0x3
+      // South Halo [59:52]: 30-wheel=01, sheet=0(+1), j=01 (branch 1), k=010 (step 2 Onload) -> 0b01001010 = 0x4A
+      // Gate Byte [51:44]: Holonomy=1, C3xC2=010, ErasureMask=[1,1,1], Parity=1 -> 0b10101111 = 0xAF
+      // Track [43:40]: 0010 (Track B) -> 0x2
       // Scale/Apex [39:32]: 0x18 (24)
       // Core [31:0]: Form 3 packed 3x10-bit coordinates + 2-bit mode
-      const upperHex = 0x4AAF2318;
+      const upperHex = 0x34AAF218;
       const lowerHex = 0x458EC325;
       for (let b = 0; b < 32; b++) {
         registerBits[b] = (lowerHex >>> b) & 1;
@@ -2100,9 +2101,9 @@
         }
       });
 
-      // Set Form ID nibble [43:40]
+      // Set Form ID nibble [63:60]
       const code = formId === 'form1' ? 1 : (formId === 'form2' ? 2 : 3);
-      for (let i = 0; i < 4; i++) registerBits[40 + i] = (code >>> i) & 1;
+      for (let i = 0; i < 4; i++) registerBits[60 + i] = (code >>> i) & 1;
 
       const labelMap = {
         form3: 'Form 3 (Open Problem 1 Branch Codec)',
@@ -2120,16 +2121,16 @@
     }
 
     function getBitMetadata(bit) {
-      if (bit >= 62) return { group: 'South Halo [63:62]', color: 'amber', name: `Bit ${bit}: 30-Wheel Prime Filter Class`, desc: 'Rejects 22 of every 30 integers in O(1) before Helix B certification (Prediction 2, 73.3% rejection).' };
-      if (bit === 61) return { group: 'South Halo [61]', color: 'amber', name: `Bit 61: Spinor Sheet Sign σ ∈ {+1, -1}`, desc: 'Distinguishes Step 0 (+1) from Step 4 (-1) and Step 2 (+i) from Step 6 (-i) on the SU(2) double cover (Prop. 2.3).' };
-      if (bit >= 59) return { group: 'South Halo [60:59]', color: 'amber', name: `Bit ${bit}: Active Branch Index j = n mod 3`, desc: 'Identifies which 120° tetrahedral branch j ∈ {0, 1, 2} is active in the 24-frame joint CRT schedule (Def. 3.6).' };
-      if (bit >= 56) return { group: 'South Halo [58:56]', color: 'amber', name: `Bit ${bit}: Spinor Clock Step k = n mod 8`, desc: 'Holds the 3-bit projective Gaussian step k ∈ {0..7}. Spread s_k = 1 at k=2 (Onload) and k=6 (Offload).' };
-      if (bit === 55) return { group: 'Gate Byte [55]', color: 'purple', name: `Bit 55: Open Holonomy Closure Lock (P = 1)`, desc: 'Set to 1 when the open holonomy product P = q_719 q_0^-1 equals 1 (Zero-Point Memory Test, Def. 3.12).' };
-      if (bit >= 52) return { group: 'Gate Byte [54:52]', color: 'purple', name: `Bit ${bit}: C_3 × C_2 Handshake Channel ID m ∈ {0..5}`, desc: 'Labels the 6 handshake events n = 4m + 2 of the 24-frame cycle via Z/6 ≅ C_3 × C_2 (Prop. 7.1).' };
-      if (bit >= 49) return { group: 'Gate Byte [51:49]', color: 'purple', name: `Bit ${bit}: Branch Erasure Mask b_${bit - 49}`, desc: '1 = branch received intact; 0 = branch erased in medium traversal. Any single 0 triggers O(1) exact recovery (Prop. 3.10).' };
-      if (bit === 48) return { group: 'Gate Byte [48]', color: 'purple', name: `Bit 48: 4-Record Parity Lock (H_1 H_2 H_3 H_4 = 1)`, desc: 'Certifies single-erasure quaternion group closure across the 4-record parity ring (Lemma 7 Part 3(d)).' };
-      if (bit >= 44) return { group: 'Control [47:44]', color: 'cyan', name: `Bit ${bit}: Parallel Track Selector (Track A/B/C/R)`, desc: 'Selects between Track B (Exact), Track A (Float Readout), Track C (Rational Cayley), and Track R (Residues).' };
-      if (bit >= 40) return { group: 'Control [43:40]', color: 'cyan', name: `Bit ${bit}: Tile Form ID (1..16)`, desc: 'Specifies the core payload encoding: Form 1 (Hurwitz Core), Form 2 (CRT 881·883·887), or Form 3 (Branch Codec).' };
+      if (bit >= 60) return { group: 'Form ID [63:60]', color: 'cyan', name: `Bit ${bit}: Tile Form ID`, desc: 'Specifies the core payload encoding: Form 1 (Hurwitz Core), Form 2 (CRT 881·883·887), or Form 3 (Branch Codec).' };
+      if (bit >= 58) return { group: 'South Halo [59:58]', color: 'amber', name: `Bit ${bit}: 30-Wheel Prime Filter Class`, desc: 'Rejects 22 of every 30 integers in O(1) before Helix B certification (Prediction 2, 73.3% rejection).' };
+      if (bit === 57) return { group: 'South Halo [57]', color: 'amber', name: `Bit 57: Spinor Sheet Sign σ ∈ {+1, -1}`, desc: 'Distinguishes Step 0 (+1) from Step 4 (-1) and Step 2 (+i) from Step 6 (-i) on the SU(2) double cover (Prop. 2.3).' };
+      if (bit >= 55) return { group: 'South Halo [56:55]', color: 'amber', name: `Bit ${bit}: Active Branch Index j = n mod 3`, desc: 'Identifies which 120° tetrahedral branch j ∈ {0, 1, 2} is active in the 24-frame joint CRT schedule (Def. 3.6).' };
+      if (bit >= 52) return { group: 'South Halo [54:52]', color: 'amber', name: `Bit ${bit}: Spinor Clock Step k = n mod 8`, desc: 'Holds the 3-bit projective Gaussian step k ∈ {0..7}. Spread s_k = 1 at k=2 (Onload) and k=6 (Offload).' };
+      if (bit === 51) return { group: 'Gate Byte [51]', color: 'purple', name: `Bit 51: Open Holonomy Closure Lock (P = 1)`, desc: 'Set to 1 when the open holonomy product P = q_719 q_0^-1 equals 1 (Zero-Point Memory Test, Def. 3.12).' };
+      if (bit >= 48) return { group: 'Gate Byte [50:48]', color: 'purple', name: `Bit ${bit}: C_3 × C_2 Handshake Channel ID m ∈ {0..5}`, desc: 'Labels the 6 handshake events n = 4m + 2 of the 24-frame cycle via Z/6 ≅ C_3 × C_2 (Prop. 7.1).' };
+      if (bit >= 45) return { group: 'Gate Byte [47:45]', color: 'purple', name: `Bit ${bit}: Branch Erasure Mask b_${bit - 45}`, desc: '1 = branch received intact; 0 = branch erased in medium traversal. Any single 0 triggers O(1) exact recovery (Prop. 3.10).' };
+      if (bit === 44) return { group: 'Gate Byte [44]', color: 'purple', name: `Bit 44: 4-Record Parity Lock (H_1 H_2 H_3 H_4 = 1)`, desc: 'Certifies single-erasure quaternion group closure across the 4-record parity ring (Lemma 7 Part 3(d)).' };
+      if (bit >= 40) return { group: 'Control [43:40]', color: 'cyan', name: `Bit ${bit}: Parallel Track Selector (Track A/B/C/R)`, desc: 'Selects between Track B (Exact), Track A (Float Readout), Track C (Rational Cayley), and Track R (Residues).' };
       if (bit >= 32) return { group: 'Scale Register [39:32]', color: 'cyan', name: `Bit ${bit}: Conformal Dilation Boost 2^k C_0 / Apex Sum s`, desc: 'In R^{4,1}, dilation D_λ is a Lorentz boost of rapidity k ln 2 (Prop. 4.5); in Form 3 holds the C_3 apex sum s = a+b+c.' };
 
       // Lower 32 bits depend on active form
@@ -2207,9 +2208,9 @@
       document.getElementById('inspected-bit-desc').textContent = meta.desc;
 
       // Compute decoded field summary
-      const k = (registerBits[58] << 2) | (registerBits[57] << 1) | registerBits[56];
-      const j = (registerBits[60] << 1) | registerBits[59];
-      const mask = `${registerBits[51]}${registerBits[50]}${registerBits[49]}`;
+      const k = (registerBits[54] << 2) | (registerBits[53] << 1) | registerBits[52];
+      const j = (registerBits[56] << 1) | registerBits[55];
+      const mask = `${registerBits[47]}${registerBits[46]}${registerBits[45]}`;
       document.getElementById('inspected-bit-decoded').innerHTML =
         `Bit [${b}] = <span class="text-amber-300 font-bold">${registerBits[b]}</span> | Halo: <span class="text-emerald-400">k=${k}, j=${j}</span> | Mask: <span class="text-purple-300">[${mask}]</span>`;
     }
@@ -2220,7 +2221,7 @@
       }
       // Keep Form ID valid
       const code = currentRegisterForm === 'form1' ? 1 : (currentRegisterForm === 'form2' ? 2 : 3);
-      for (let i = 0; i < 4; i++) registerBits[40 + i] = (code >>> i) & 1;
+      for (let i = 0; i < 4; i++) registerBits[60 + i] = (code >>> i) & 1;
       renderRegisterGrid();
     }
 
@@ -2253,7 +2254,8 @@
       const z10 = pack10BitSigned(mu[2]);
       const lower32 = ((j & 3) << 30) | ((z10 & 0x3FF) << 20) | ((y10 & 0x3FF) << 10) | (x10 & 0x3FF);
       const apexS = (mu[0] + mu[1] + mu[2]) & 0xFF;
-      const upper32 = (0x1 << 30) | ((j & 3) << 27) | ((kStep & 7) << 24) | (0x80 << 16) | ((validMask & 7) << 17) | (0x23 << 8) | apexS;
+      // Form 3 at [63:60], then halo [59:52], gate [51:44], track [43:40] and apex [39:32].
+      const upper32 = (0x3 << 28) | (0x1 << 26) | ((j & 3) << 23) | ((kStep & 7) << 20) | (0x80 << 12) | ((validMask & 7) << 13) | (0x2 << 8) | apexS;
       return '0x' + (upper32 >>> 0).toString(16).toUpperCase().padStart(8, '0') + (lower32 >>> 0).toString(16).toUpperCase().padStart(8, '0');
     }
 
