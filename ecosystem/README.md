@@ -43,6 +43,8 @@ to those files still fail; archive links do not require rewriting old hashes.
 
 * Manifest v1: exact URLs, roles, dependency DAG and optional legacy BioChain-AI.
 * Lock v1: exact seven SHAs, URLs and canonical-manifest SHA-256.
+* Tiles use layout 1 of the [twelve default kernel layouts](https://github.com/BioChainAI/SHD-CCP/blob/main/SHD-CCP_Kernel_Ontology/00_Ontology_Core/default_layouts.md)
+  (`einstein-tile/2`, which is `SHDCCP-EINSTEIN-2`). `einstein-tile/1` is the legacy layout, for reference only.
 * Profile gate v1: `einstein-tile/2`, `glab-local-v1` (explicit alias for existing
   fixture label `geometric-labs-reference-v1`), and `shdccp-proposed-v1`.
 * [Compatibility matrix](docs/PROTOCOL_COMPATIBILITY.md): fixed-bit agreement is
