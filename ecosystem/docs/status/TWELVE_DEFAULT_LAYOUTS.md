@@ -20,6 +20,11 @@ lock keeps its commits, because the matching upstream changes are documentation 
 The set is closed. New data uses the default layout whose fields fit it and a new Carrier Kind, not a new layout. A
 relation between two tiles is a style link (layout 12), which leaves both tiles and their hashes as they are.
 
+## Follow-up, 2027-01-01
+
+`docs/resources/BioChainAI_Architecture.md` section 3 still showed the legacy layout as the current one. It now shows
+layout 1. Documentation only: no code, vectors or wire ids change.
+
 ## Not changed
 
 Frozen files, papers, dated checkpoints and wave evidence. Papers keep the published layout (Fifteen Lemmas §6.1,
