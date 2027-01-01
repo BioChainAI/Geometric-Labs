@@ -84,22 +84,24 @@ Two-level deployability is central: (a) the **minimal hosted demonstration** has
 | Shader/Projection Service | authorized scene → device shader and raster output | no untrusted compiled shader in privileged OS |
 | Action Governance | proposals+evidence+policy → human-approved action receipt | no automatic real-world interventions by default |
 
-## 3. SHD-CCP canonical Einstein Tile (unchanged fixed bit positions)
+## 3. SHD-CCP canonical Einstein Tile (layout 1 of the twelve defaults)
 
-The later research uses the **Einstein Tile**: 8 octets big-endian; `bit0` denotes the least significant bit of the 64-bit logical value. On a 32-bit CPU a tile is `(u32 hi, u32 lo)` and is serialized as exactly eight big-endian octets. The top byte (South Halo) is a fast filter, **not** a signature or MAC.
+> **Updated 2027-01-01.** This section first described `SHDCCP-EINSTEIN-1`, with the Form ID at bits 40–43. That is now the legacy layout: it is kept for reference and never written. The layout below is `SHDCCP-EINSTEIN-2`, layout 1 of the [twelve default kernel layouts](https://github.com/BioChainAI/SHD-CCP/blob/main/SHD-CCP_Kernel_Ontology/00_Ontology_Core/default_layouts.md). `geometric_labs.tile_codec.upgrade_v1` converts an old tile.
+
+The later research uses the **Einstein Tile**: 8 octets big-endian; `bit0` denotes the least significant bit of the 64-bit logical value. On a 32-bit CPU a tile is `(u32 hi, u32 lo)` and is serialized as exactly eight big-endian octets. The South Halo (bits 52–59, just below the Form ID) is a fast filter, **not** a signature or MAC.
 
 ```text
- 63        61 60    58 57   56 55          48 47    44 43     40
- ┌───────────┬────────┬───────┬─────────────┬────────┬─────────┐
- │ cycle[3]  │wheel[3]│str[2] │  gate[8]    │step[4] │form[4]  │
- └───────────┴────────┴───────┴─────────────┴────────┴─────────┘
+ 63     60 59     57 56     54 53 52 51        44 43      40
+ ┌─────────┬─────────┬─────────┬─────┬────────────┬──────────┐
+ │ form[4] │cycle[3] │wheel[3] │st[2]│  gate[8]   │ step[4]  │
+ └─────────┴─────────┴─────────┴─────┴────────────┴──────────┘
  39       36 35       32 31                                     0
  ┌──────────┬────────────┬───────────────────────────────────────┐
  │stream[4] │ scale[4]   │  32-bit form-dependent core           │
  └──────────┴────────────┴───────────────────────────────────────┘
 ```
 
-Fields: `cycle_step 61..63`, `wheel_unit 58..60`, `structure 56..57`, `gate 48..55`, `step_index 44..47`, `form_id 40..43`, `stream_slot 36..39`, `scale 32..35`, `core 0..31`. Form `1` denotes exact doubled Hurwitz core subject to the source's canonical constraints; Form `3` is a raw IEEE-754 binary32 value; Form `15` supports separately identified external codex extension. Forms 4–14 have their research-defined shape semantics.
+Fields: `form_id 60..63`, `cycle_step 57..59`, `wheel_unit 54..56`, `structure 52..53`, `gate 44..51`, `step_index 40..43`, `stream_slot 36..39`, `scale 32..35`, `core 0..31`. Form `1` denotes exact doubled Hurwitz core subject to the source's canonical constraints; Form `3` is a raw IEEE-754 binary32 value; Form `15` supports separately identified external codex extension. Forms 4–14 have their research-defined shape semantics.
 
 **A tile alone is insufficient for distributed truth/security.** The separate transport envelope carries `{protocol_id, schema_version, tenant, agent identity, sequence, timestamp, clock uncertainty, frame reference, evidence hash, registry manifest hash, content digest, authentication signature, optional loss/residual sidecar}`. Never place all of these inside Form-ID bits or claim the South Halo provides cryptography.
 
